@@ -1,0 +1,19 @@
+const { chromium } = require('playwright');
+
+(async () => {
+  const browser = await chromium.launch({ headless: false, slowMo: 300 });
+  const context = await browser.newContext();
+  const page = await context.newPage();
+
+  await page.goto('https://www.saucedemo.com/');
+
+  // Username
+  await page.fill('[data-test="username"]', 'standard_user');
+
+  // Password
+  await page.fill('[data-test="password"]', 'secret_sauce');
+
+  // Login
+  await page.click('[data-test="login-button"]');
+
+})();
